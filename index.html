@@ -144,6 +144,15 @@
 
     .add-btn:active { transform: translateY(0); }
 
+    .voice-controls { display: flex; align-items: center; gap: 9px; margin: -7px 0 17px; flex-wrap: wrap; }
+    .voice-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 13px; border: 1px solid #ddd6fe; border-radius: 11px; color: #6d28d9; background: #f5f3ff; font-weight: 650; cursor: pointer; transition: .18s ease; }
+    .voice-btn:hover { background: #ede9fe; transform: translateY(-1px); }
+    .voice-btn[aria-pressed="true"] { color: #fff; border-color: #dc2626; background: #dc2626; }
+    .voice-btn:disabled { cursor: not-allowed; opacity: .5; }
+    .voice-language { min-height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); background: #fff; }
+    .voice-status { min-height: 18px; margin: -10px 0 15px; color: var(--muted); font-size: 12px; }
+    .voice-help { margin: 0 0 17px; padding: 11px 12px; border: 1px solid #e9e5ff; border-radius: 11px; color: #62627a; background: #faf9ff; font-size: 12px; line-height: 1.5; }
+
     .task-list {
       list-style: none;
       margin: 0;
@@ -416,6 +425,20 @@
         <button class="add-btn" type="button" onclick="addTask()">Add Task</button>
       </div>
 
+      <div class="voice-controls">
+        <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false" title="Start voice typing">
+          <span aria-hidden="true">🎙</span> <span id="voiceBtnText">Speak task</span>
+        </button>
+        <label for="voiceLanguage" class="sr-only">Voice language</label>
+        <select class="voice-language" id="voiceLanguage" aria-label="Voice recognition language">
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi (India)</option>
+          <option value="en-US">English (US)</option>
+        </select>
+      </div>
+      <p class="voice-status" id="voiceStatus" role="status" aria-live="polite">Voice typing is ready. You can also use Wispr Flow in this focused task field.</p>
+      <p class="voice-help"><strong>Wispr Flow:</strong> Click the task field and use your Wispr Flow shortcut to dictate. Your words will appear here just like normal typing. No Wispr API key or account connection is required.</p>
+
       <ul id="taskList" class="task-list" aria-live="polite"></ul>
 
       <div class="empty" id="emptyMsg" hidden>
@@ -434,6 +457,6 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="script.js"></script>\n  <script src="voice.js"></script>
 </body>
 </html>
