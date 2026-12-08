@@ -19,6 +19,9 @@ The app lets users add, complete, delete and clear tasks. Tasks are automaticall
 -  Smooth animations and hover effects
 -  Responsive mobile layout
 -  Press Enter to add a task
+- Built-in microphone voice typing using the browser Web Speech API
+- English (India), Hindi (India), and English (US) voice recognition choices
+- Wispr Flow desktop compatibility through the focused task input (no unofficial API or credentials)
 -  Basic accessibility support
 -  Safe handling of invalid LocalStorage data
 
